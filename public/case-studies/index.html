@@ -39,7 +39,22 @@
         <h2>Migrating from Vue 2 to Vue 3 with Nuxt 3</h2>
         <p>
           Nezirić led the migration from Vue 2 to Vue 3 with Nuxt 3 server-side rendering.
-          The CV reports about a 55% improvement in client-side render times.
+        </p>
+        <p>
+          <strong>Trade-off:</strong> Server-side rendering lets the browser display content
+          from the initial HTML, but it shifts rendering work to the server and still requires
+          the browser to hydrate the page before it becomes interactive.
+        </p>
+        <p>
+          <strong>Reported result:</strong> Client-side render times improved by about 55% across
+          the migration. The CV does not give the benchmark setup or isolate the effect of
+          server-side rendering from the Vue upgrade.
+        </p>
+        <p>
+          <strong>Suggested follow-up benchmark:</strong> In both production builds, repeat the
+          same in-app navigation with identical data, device, and network conditions. Compare
+          the median time from navigation to the first paint of the updated view. On initial
+          load, track time to first byte and hydration separately to see where users still wait.
         </p>
       </section>
 

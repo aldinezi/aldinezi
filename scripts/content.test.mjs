@@ -47,3 +47,22 @@ test('allows undated summaries, same-month roles, no current role and shared ski
     [category, { ...category, id: 'other' }],
   )
 })
+
+test('rejects newer start dates after older ones, even across an undated entry', () => {
+  const olderStart = { year: 2025, month: 11 }
+  const older = { id: 'older', period: { start: olderStart, end: start } }
+  const newer = { id: 'newer', period: { start: { year: 2026, month: 1 }, end: null } }
+  assert.throws(
+    () => validateContent([older, { id: 'summary' }, newer], []),
+    /newer starts after older; list dated roles newest first/,
+  )
+})
+
+test('orders dated roles by start month, allowing ties and overlapping roles', () => {
+  const sameMonth = { id: 'same-month', period: { start, end: start } }
+  const overlaps = {
+    id: 'overlap',
+    period: { start: { year: 2025, month: 11 }, end: { year: 2026, month: 1 } },
+  }
+  validateContent([job, sameMonth, overlaps, { id: 'summary' }], [])
+})

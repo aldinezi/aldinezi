@@ -29,6 +29,7 @@ export function validateContent(jobs, categories) {
   for (const category of categories) unique(category.skills, `skill in ${category.id}`)
 
   let current
+  let previous
   for (const { id, period } of jobs) {
     if (!period) continue
     const start = monthIndex(period.start, id)
@@ -38,6 +39,11 @@ export function validateContent(jobs, categories) {
     } else if (monthIndex(period.end, id) < start) {
       throw new Error(`${id}: end date precedes start date`)
     }
+
+    if (previous && start > previous.start) {
+      throw new Error(`${id} starts after ${previous.id}; list dated roles newest first`)
+    }
+    previous = { id, start }
   }
 }
 
