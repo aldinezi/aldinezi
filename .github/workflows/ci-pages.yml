@@ -20,10 +20,8 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - name: Lint with Biome
-        run: npm exec -- biome lint .
-      - name: Type-check app and Vite config
-        run: npm exec -- tsc --build
+      - name: Lint and type-check
+        run: npm run validate
       - name: Build with Vite
         run: npm run build
       - name: Upload Pages artifact
