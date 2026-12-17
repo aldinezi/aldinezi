@@ -11,6 +11,11 @@ const CV: React.FC = () => {
         <MainContent />
       </div>
       <footer className="text-center text-sm text-gray-500 dark:text-gray-400 mt-6 print:hidden">
+        <p className="mb-2">
+          <a className="underline" href={`${import.meta.env.BASE_URL}case-studies/`}>
+            Engineering case studies
+          </a>
+        </p>
         &copy; {__CV_YEAR__} {profile.name} - All Rights Reserved
       </footer>
     </div>
