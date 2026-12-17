@@ -1,6 +1,7 @@
 import type React from 'react'
 
 interface Job {
+  id: string
   title: string
   company: string
   location: string
@@ -11,6 +12,7 @@ interface Job {
 const Experience: React.FC = () => {
   const jobs: Job[] = [
     {
+      id: 'zendev-ica',
       title: 'Senior Frontend Software Engineer',
       company: 'Zendev / ICA Gruppen',
       location: 'Remote — Master Data Retail Team',
@@ -23,6 +25,7 @@ const Experience: React.FC = () => {
       ],
     },
     {
+      id: 'superthread',
       title: 'Lead Frontend Engineer',
       company: 'Superthread',
       location: 'Remote / London, UK',
@@ -47,6 +50,7 @@ const Experience: React.FC = () => {
       ],
     },
     {
+      id: 'nsoft',
       title: 'Frontend Developer',
       company: 'NSoft d.o.o.',
       location: 'Mostar, Bosnia and Herzegovina',
@@ -59,6 +63,7 @@ const Experience: React.FC = () => {
       ],
     },
     {
+      id: 'mezet-agency',
       title: 'Web Developer',
       company: 'Mezet Agency',
       location: 'Sarajevo, Bosnia and Herzegovina',
@@ -69,6 +74,7 @@ const Experience: React.FC = () => {
       ],
     },
     {
+      id: 'freelance',
       title: 'Freelance Developer',
       company: 'Remote',
       location: '',
@@ -79,6 +85,7 @@ const Experience: React.FC = () => {
       ],
     },
     {
+      id: 'other-roles',
       title: 'Other Roles (Summary)',
       company: '',
       location: '',
@@ -98,7 +105,7 @@ const Experience: React.FC = () => {
 
       <div className="space-y-8">
         {jobs.map((job) => (
-          <article key={job.title} className="group">
+          <article key={job.id} className="group">
             <div className="flex flex-col sm:flex-row justify-between mb-2">
               <h3 className="job-title">
                 {job.title} {job.company && `— ${job.company}`}

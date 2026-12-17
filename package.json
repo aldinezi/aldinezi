@@ -7,6 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "biome check .",
+    "typecheck": "tsc -b",
+    "validate": "npm run lint && npm run typecheck",
     "preview": "vite preview"
   },
   "dependencies": {
