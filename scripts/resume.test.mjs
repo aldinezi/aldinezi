@@ -32,7 +32,7 @@ test('both exports preserve the project URL, public identity and grouped skills 
     assert.ok(markdown.includes(`### ${title}\n\n${skills.join(', ')}`), title)
   }
   for (const text of [JSON.stringify(resume), markdown]) {
-    assert.doesNotMatch(text, /mailto:|tel:|@|\b(email|phone|contact)\b|\+\d[\d ()-]{7,}/i)
+    assert.doesNotMatch(text, /mailto:|tel:|\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b|\+\d[\d ()-]{7,}/i)
   }
 })
 

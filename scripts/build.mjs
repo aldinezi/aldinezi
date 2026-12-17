@@ -3,7 +3,11 @@ import { join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { build } from 'vite'
 import { experience } from '../src/data/experience.ts'
+import { siteUrl } from '../src/data/profile.ts'
 import { skillCategories } from '../src/data/skills.ts'
+import { writeLlmsIndex } from './llms.mjs'
+import { writeResumeExports } from './resume.mjs'
+import { writeSitemap } from './sitemap.mjs'
 import { validateContent } from './validate-content.mjs'
 
 validateContent(experience, skillCategories)
@@ -41,3 +45,7 @@ for (const value of expected) {
     throw new Error(`Missing prerendered CV content: ${value}`)
   }
 }
+
+await writeResumeExports(values.outDir, siteUrl)
+await writeSitemap(values.outDir, siteUrl)
+await writeLlmsIndex(values.outDir, siteUrl)

@@ -11,11 +11,20 @@ const CV: React.FC = () => {
         <MainContent />
       </div>
       <footer className="text-center text-sm text-gray-500 dark:text-gray-400 mt-6 print:hidden">
-        <p className="mb-2">
+        <nav
+          className="mb-2 flex flex-wrap justify-center gap-x-4 gap-y-1"
+          aria-label="CV resources"
+        >
           <a className="underline" href={`${import.meta.env.BASE_URL}case-studies/`}>
             Engineering case studies
           </a>
-        </p>
+          <a className="underline" href={`${import.meta.env.BASE_URL}resume.md`}>
+            CV as Markdown
+          </a>
+          <a className="underline" href={`${import.meta.env.BASE_URL}resume.json`}>
+            CV as JSON
+          </a>
+        </nav>
         &copy; {__CV_YEAR__} {profile.name} - All Rights Reserved
       </footer>
     </div>

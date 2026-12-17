@@ -5,3 +5,4 @@
 - The ongoing experience supplies the role title, company, client, links, stack and role-specific text. Shared identity and headline fields live in `src/data/profile.ts`. Keep personal prose outside the generated README markers; review handwritten claims when facts change.
 - Use Node 24.2+ and npm with `package-lock.json`. Run `npm ci`, then `npm run sync` after editing profile facts. Commit any README changes. `npm run validate` checks formatting, types, content and README drift without changing it. `npm run build` prerenders and verifies the CV.
 - `docs/` is ignored build output. Never edit or commit it. GitHub Actions builds and publishes it from `main`.
+- The build generates `resume.json`, `resume.md`, `llms.txt`, and `sitemap.xml`. Keep personal contact details out of the extra exports. Case studies in `public/case-studies/` must use only publicly shareable facts.

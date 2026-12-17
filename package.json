@@ -9,7 +9,7 @@
     "lint": "biome check .",
     "typecheck": "tsc -b",
     "sync": "node scripts/validate-content.mjs && node scripts/readme.mjs --write",
-    "validate": "npm run lint && npm run typecheck && node scripts/validate-content.mjs && node scripts/readme.mjs && node --test scripts/content.test.mjs",
+    "validate": "npm run lint && npm run typecheck && node scripts/validate-content.mjs && node scripts/readme.mjs && node --test \"scripts/*.test.mjs\"",
     "preview": "vite preview"
   },
   "dependencies": {
