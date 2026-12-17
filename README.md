@@ -1,5 +1,7 @@
 ### Hey 👋, I'm Aldin! 🇧🇦
 
+**[View my CV: work experience and technical skills](https://aldinezi.github.io/aldinezi/)**
+
 <a href="https://www.linkedin.com/in/aldinneziric/">
   <img align="left" alt="Aldin's LinkedIn" width="22px" src="https://cdn.jsdelivr.net/npm/simple-icons@v3/icons/linkedin.svg" />
 </a>
