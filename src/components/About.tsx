@@ -6,11 +6,16 @@ const About: React.FC = () => {
     <section id="summary" className="mb-8 print:mb-4">
       <h2 className="section-title">About me</h2>
       <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-        I'm a <strong>Senior Frontend Engineer and Tech Lead</strong> with over {yearsOfExperience}{' '}
+        I'm a <strong>Senior Software Engineer and Tech Lead</strong> with over {yearsOfExperience}{' '}
         years of experience designing and building performant, maintainable web applications. I
         specialize in modern JavaScript frameworks like <strong>Vue 3</strong>,{' '}
         <strong>Nuxt 3</strong>, and <strong>TypeScript</strong>, and I’ve also worked with{' '}
         <strong>React</strong> in cross-functional environments.
+      </p>
+      <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
+        At <strong>Zendev</strong>, I work across the stack for <strong>ICA Gruppen</strong>,
+        modernizing legacy retail applications with Vue 3, TypeScript, Java microservices, and
+        Oracle Cloud.
       </p>
       <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
         At <strong>Superthread</strong>, I led a team of ten engineers. My work involved shaping

@@ -18,6 +18,7 @@ export const skillCategories: readonly SkillCategory[] = [
       'TypeScript',
       'GoLang',
       'JavaScript',
+      'Java',
       'HTML5',
       'CSS3',
       'Sass',
@@ -30,9 +31,11 @@ export const skillCategories: readonly SkillCategory[] = [
     title: 'Tooling',
     skills: [
       'Vite',
+      'Biome',
       'Webpack',
       'Lerna',
       'Vuex',
+      'Pinia',
       'Tiptap',
       'Git',
       'GitHub Actions',
@@ -45,7 +48,14 @@ export const skillCategories: readonly SkillCategory[] = [
   {
     id: 'platforms',
     title: 'Platforms',
-    skills: ['AWS Amplify', 'Netlify', 'Cloudflare Workers', 'Cloudflare CDN', 'Cloudflare R2'],
+    skills: [
+      'AWS Amplify',
+      'Oracle Cloud',
+      'Netlify',
+      'Cloudflare Workers',
+      'Cloudflare CDN',
+      'Cloudflare R2',
+    ],
   },
   {
     id: 'other',

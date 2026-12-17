@@ -23,7 +23,7 @@ const Header: React.FC = () => {
               Aldin Nezirić
             </h1>
             <h2 className="text-xl sm:text-2xl print:text-xl text-blue-600 dark:text-blue-300 font-medium mt-1">
-              Senior Frontend Engineer | Team Lead
+              Senior Software Engineer | Team Lead
             </h2>
             <div className="flex items-center mt-2 text-gray-600 dark:text-gray-300">
               <MapPin size={16} className="mr-1" />

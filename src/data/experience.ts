@@ -22,7 +22,7 @@ export interface ExperienceEntry {
 export const experience: readonly ExperienceEntry[] = [
   {
     id: 'zendev-ica-gruppen',
-    title: 'Senior Frontend Software Engineer',
+    title: 'Senior Software Engineer',
     company: 'Zendev / ICA Gruppen',
     location: 'Remote — Master Data Retail Team',
     period: { start: { year: 2026, month: 6 }, end: null },
