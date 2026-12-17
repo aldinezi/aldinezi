@@ -1,25 +1,28 @@
 import type { Plugin } from 'vite'
-import { currentRole, headline, profile } from '../src/data/profile.ts'
+import { currentRole, profile, siteUrl } from '../src/data/profile.ts'
 import { skillCategories } from '../src/data/skills.ts'
 import manifest from './manifest.json' with { type: 'json' }
 
-const { name, profession, leadership } = profile
-const title = `${name} - ${headline}`
-const description = `Professional CV of ${name}, ${profession} and ${leadership} with 10+ years of experience in Vue.js, Nuxt 3, React, and TypeScript`
-const url = 'https://aldinezi.github.io/aldinezi/'
+const { name, profession } = profile
+const title = `${name} | Full-Stack Engineering, AI Products & Technical Leadership`
+const role = currentRole?.company
+  ? `${currentRole.title} at ${currentRole.company}`
+  : currentRole?.title
+const description = `${name}${role ? `, ${role}` : ''}. CV covering full-stack software engineering, AI product development, and technical leadership.`
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
-  url,
+  url: siteUrl,
   name: title,
+  description,
   mainEntity: {
     '@type': 'Person',
-    '@id': `${url}#person`,
+    '@id': `${siteUrl}#person`,
     name,
     givenName: 'Aldin',
     familyName: 'Nezirić',
     jobTitle: currentRole?.title,
-    url,
+    url: siteUrl,
     address: { '@type': 'PostalAddress', addressLocality: 'Jablanica', addressCountry: 'BA' },
     worksFor: currentRole?.company && {
       '@type': 'Organization',
@@ -45,6 +48,7 @@ export function profileMetadata(): Plugin {
         .replaceAll('__CV_NAME__', () => escapeHtml(name))
         .replaceAll('__CV_TITLE__', () => escapeHtml(title))
         .replaceAll('__CV_DESCRIPTION__', () => escapeHtml(description))
+        .replaceAll('__CV_SITE_URL__', () => escapeHtml(siteUrl))
         .replace('__CV_SCHEMA__', () => JSON.stringify(schema).replaceAll('<', '\\u003c'))
     },
     configureServer(server) {
