@@ -1,4 +1,5 @@
 node_modules
+/docs/
 *.tsbuildinfo
 .env
 .env.local

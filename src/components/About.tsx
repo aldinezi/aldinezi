@@ -1,22 +1,30 @@
 import type React from 'react'
+import { currentRole, profile } from '../data/profile'
 
 const About: React.FC = () => {
-  const yearsOfExperience = new Date().getFullYear() - 2015
+  const yearsOfExperience = __CV_YEAR__ - profile.careerStart
   return (
     <section id="summary" className="mb-8 print:mb-4">
       <h2 className="section-title">About me</h2>
       <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-        I'm a <strong>Senior Software Engineer and Tech Lead</strong> with over {yearsOfExperience}{' '}
+        I'm a <strong>{profile.profession} and Tech Lead</strong> with over {yearsOfExperience}{' '}
         years of experience designing and building performant, maintainable web applications. I
         specialize in modern JavaScript frameworks like <strong>Vue 3</strong>,{' '}
         <strong>Nuxt 3</strong>, and <strong>TypeScript</strong>, and I’ve also worked with{' '}
         <strong>React</strong> in cross-functional environments.
       </p>
-      <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-        At <strong>Zendev</strong>, I work across the stack for <strong>ICA Gruppen</strong>,
-        modernizing legacy retail applications with Vue 3, TypeScript, Java microservices, and
-        Oracle Cloud.
-      </p>
+      {currentRole?.company && currentRole.about && (
+        <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
+          At <strong>{currentRole.company}</strong>, {currentRole.about.work}
+          {currentRole.client && (
+            <>
+              {' '}
+              for <strong>{currentRole.client}</strong>
+            </>
+          )}
+          , {currentRole.about.detail}
+        </p>
+      )}
       <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
         At <strong>Superthread</strong>, I led a team of ten engineers. My work involved shaping
         architecture, mentoring developers and improving the product with a strong focus on user

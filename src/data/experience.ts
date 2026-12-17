@@ -14,6 +14,13 @@ export interface ExperienceEntry {
   id: string
   title: string
   company?: string
+  companyUrl?: string
+  client?: string
+  clientUrl?: string
+  stack?: readonly string[]
+  focus?: string
+  summary?: string
+  about?: { work: string; detail: string }
   location?: string
   period?: EmploymentPeriod
   responsibilities: readonly string[]
@@ -23,7 +30,18 @@ export const experience: readonly ExperienceEntry[] = [
   {
     id: 'zendev-ica-gruppen',
     title: 'Senior Software Engineer',
-    company: 'Zendev / ICA Gruppen',
+    company: 'Zendev',
+    companyUrl: 'https://zendev.se',
+    client: 'ICA Gruppen',
+    clientUrl: 'https://www.ica.se',
+    stack: ['Vue 3', 'TypeScript', 'OAuth2', 'Oracle Cloud', 'Java microservices'],
+    focus: 'Master Data Retail Team | Legacy app migrations | Search & filter components',
+    summary: 'migrating legacy retail applications to a modern tech stack',
+    about: {
+      work: 'I work across the stack',
+      detail:
+        'modernizing legacy retail applications with Vue 3, TypeScript, Java microservices, and Oracle Cloud.',
+    },
     location: 'Remote — Master Data Retail Team',
     period: { start: { year: 2026, month: 6 }, end: null },
     responsibilities: [

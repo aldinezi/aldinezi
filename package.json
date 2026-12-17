@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/build.mjs",
     "lint": "biome check .",
     "typecheck": "tsc -b",
-    "validate": "npm run lint && npm run typecheck",
+    "sync": "node scripts/validate-content.mjs && node scripts/readme.mjs --write",
+    "validate": "npm run lint && npm run typecheck && node scripts/validate-content.mjs && node scripts/readme.mjs && node --test scripts/content.test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

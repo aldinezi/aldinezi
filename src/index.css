@@ -89,6 +89,26 @@
   }
 }
 
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .cv-enter {
+    animation: slideUp 0.5s ease-out backwards;
+  }
+
+  header .cv-enter {
+    animation-delay: 0.2s;
+  }
+}
+
+@media screen and (scripting: none) {
+  .skill-list {
+    display: block;
+  }
+
+  button[aria-label="Toggle dark mode"] {
+    display: none;
+  }
+}
+
 /* Force light colors when printing, even if dark mode is enabled */
 @media print {
   :root {

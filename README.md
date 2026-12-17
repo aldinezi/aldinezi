@@ -7,8 +7,10 @@
 <br/>
 <br/>
 
+<!-- profile:start -->
 Hi, I'm **Aldin Nezirić**, a passionate **Senior Software Engineer & Team Lead** from Bosnia and Herzegovina 🇧🇦.
 Currently working as a **Senior Software Engineer** via [**Zendev**](https://zendev.se) for **ICA Gruppen** — migrating legacy retail applications to a modern tech stack.
+<!-- profile:end -->
 
 Previously led frontend at [**Superthread**](https://superthread.com), where we built the future of async collaboration.
 
@@ -16,6 +18,7 @@ With over **10 years of experience**, I specialize in creating fast, scalable, a
 
 ---
 
+<!-- role:start -->
 ### 💼 Current Role
 
 **Senior Software Engineer** @ [Zendev](https://zendev.se) / [ICA Gruppen](https://www.ica.se)
@@ -23,6 +26,7 @@ With over **10 years of experience**, I specialize in creating fast, scalable, a
 👥 Master Data Retail Team | Legacy app migrations | Search & filter components
 
 ---
+<!-- role:end -->
 
 ### ⚡ Tech Stack
 

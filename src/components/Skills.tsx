@@ -50,7 +50,7 @@ const Skills: React.FC = () => {
                   />
                 </button>
                 <div
-                  className={`transition-all duration-200 ease-in-out md:block ${
+                  className={`skill-list transition-all duration-200 ease-in-out md:block ${
                     expandedCategories[category.id] ? 'block' : 'hidden md:block'
                   }`}
                 >

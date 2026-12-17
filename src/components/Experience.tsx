@@ -20,6 +20,7 @@ const Experience: React.FC = () => {
             <div className="flex flex-col sm:flex-row justify-between mb-2">
               <h3 className="job-title">
                 {job.title} {job.company && `— ${job.company}`}
+                {job.client && ` / ${job.client}`}
               </h3>
               {job.period && <span className="job-period">{formatPeriod(job.period)}</span>}
             </div>
