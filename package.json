@@ -10,24 +10,29 @@
     "typecheck": "tsc -b",
     "sync": "node scripts/validate-content.mjs && node scripts/readme.mjs --write",
     "test": "node --test \"scripts/*.test.mjs\"",
+    "test:browser": "playwright test",
     "validate": "npm run lint && npm run typecheck && node scripts/validate-content.mjs && node scripts/readme.mjs && npm test",
     "preview": "vite preview"
   },
   "dependencies": {
-    "framer-motion": "^13.1.1",
-    "lucide-react": "^1.92.0",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
-    "react-intersection-observer": "^11.0.0"
+    "framer-motion": "^15.0.3",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-intersection-observer": "^11.0.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.5.9",
-    "@tailwindcss/vite": "^4.3.3",
-    "@types/react": "^19.2.18",
-    "@types/react-dom": "^19.2.4",
-    "@vitejs/plugin-react": "^6.1.0",
-    "tailwindcss": "^4.3.3",
-    "typescript": "^7.0.2",
+    "@biomejs/biome": "^2.6.11",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
     "vite": "^8.4.4"
+  },
+  "engines": {
+    "node": ">=26"
   }
 }

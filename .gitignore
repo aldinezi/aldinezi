@@ -2,15 +2,11 @@ node_modules
 /docs/
 *.tsbuildinfo
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*
+!.env.example
 
 .next
 .DS_Store
-.env.development
-.env.production
-.env.test
-.env.local
+/playwright-report/
+/test-results/
 

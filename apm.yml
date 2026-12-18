@@ -1,0 +1,6 @@
+name: aldinezi-cv
+version: "1.0.0"
+description: Local agent workflow for validating the CV and its generated artifacts.
+targets: [copilot]
+scripts:
+  validate: npm run validate
