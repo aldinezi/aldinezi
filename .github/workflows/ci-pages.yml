@@ -15,6 +15,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Set up Agent Package Manager
+        uses: microsoft/apm-action@v1
+        with:
+          setup-only: "true"
+          apm-version: "0.42.0"
+      - name: Verify agent package lock
+        run: |
+          apm install --frozen
+          apm audit --ci
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc

@@ -1,6 +1,6 @@
 # Contributing
 
-This repository is a personal CV and GitHub profile. `AGENTS.md` is the canonical source for content rules and repository-specific workflow details; read it before editing.
+This repository is a personal CV and GitHub profile. `AGENTS.md` is the canonical source for content rules and repository-specific workflow details; read it before editing. See [ARCHITECTURE.md](ARCHITECTURE.md) for how content becomes the CV, README, and published exports.
 
 ## Local setup
 
@@ -11,6 +11,8 @@ npm ci
 ```
 
 The site does not currently require developer-supplied environment variables; `.env.example` documents that setup. Its GitHub Pages base path is configured in the project.
+
+To enable the local pre-commit hook after `npm ci`, run `npm run hooks:install`. It runs `npm run validate` against the working tree and blocks the commit if checks fail. Hook installation sets `core.hooksPath` for the clone (shared by its linked worktrees); if you already use custom hooks, keep your setup and run `npm run validate` manually. CI runs validation whether or not you enable the hook.
 
 ## Updating CV content
 
@@ -30,8 +32,8 @@ npm run build
 
 Run `npx playwright install chromium` once, then `npm run test:browser` after a build to run the mobile Chromium smoke tests locally. CI runs them on pull requests and checks the public CV and discovery endpoints after Pages deploys.
 
-If you use [Agent Package Manager](https://microsoft.github.io/apm/), `apm run validate` runs the same validation command. `apm.yml` uses repository-local tooling and declares no external agent packages.
+If you change `apm.yml`, run `apm install` and commit the updated `apm.lock.yaml`. CI pins APM 0.42.0 and verifies the lock with `apm install --frozen` and `apm audit --ci`. The manifest currently uses repository-local tooling and declares no external agent packages.
 
 ## Reuse and licensing
 
-The repository does not currently publish a software license. A future licensing decision should specify which source files it covers separately from the CV text, case studies, photographs, and other assets.
+See [LICENSE](LICENSE) for the rights notice. The repository does not grant an open-source license for its code or a reuse license for its CV content.
